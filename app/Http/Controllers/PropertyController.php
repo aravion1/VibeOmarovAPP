@@ -12,7 +12,12 @@ class PropertyController extends Controller
     // Публичные методы - без аутентификации
     public function index()
     {
-        $reviews = Review::where('is_approved', true)->latest()->take(6)->get();
+        // Берем только последние 10 одобренных отзывов для слайдера
+        $reviews = Review::where('is_approved', true)
+            ->latest()
+            ->take(10)
+            ->get();
+
         $cities = ['Москва', 'Санкт-Петербург', 'Новосибирск', 'Краснодар', 'Казань'];
         $featuredProperties = Property::where('is_available', true)
             ->latest()

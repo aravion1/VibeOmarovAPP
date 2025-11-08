@@ -1,51 +1,50 @@
-<nav class="col-md-2 d-none d-md-block bg-light sidebar">
-    <div class="sidebar-sticky pt-3">
-        <ul class="nav flex-column">
-            <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                    <i class="fas fa-tachometer-alt me-2"></i>
-                    Дашборд
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.properties*') ? 'active' : '' }}" href="{{ route('admin.properties') }}">
-                    <i class="fas fa-home me-2"></i>
-                    Недвижимость
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.reviews*') ? 'active' : '' }}" href="{{ route('admin.reviews') }}">
-                    <i class="fas fa-star me-2"></i>
-                    Отзывы
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link {{ request()->routeIs('admin.consultations*') ? 'active' : '' }}" href="{{ route('admin.consultations') }}">
-                    <i class="fas fa-phone me-2"></i>
-                    Заявки
-                </a>
-            </li>
-        </ul>
+<aside class="w-64 bg-primary-dark text-white min-h-screen">
+    <div class="p-4">
+        <h2 class="text-xl font-bold mb-8">Админ-панель</h2>
 
-        <hr>
+        <nav>
+            <ul class="space-y-2">
+                <li>
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="flex items-center px-4 py-3 rounded-lg transition {{ request()->routeIs('admin.dashboard') ? 'bg-primary text-primary-dark font-semibold' : 'hover:bg-primary-light hover:text-primary-dark' }}">
+                        <i class="fas fa-tachometer-alt mr-3"></i>
+                        Дашборд
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.properties') }}"
+                       class="flex items-center px-4 py-3 rounded-lg transition {{ request()->routeIs('admin.properties*') ? 'bg-primary text-primary-dark font-semibold' : 'hover:bg-primary-light hover:text-primary-dark' }}">
+                        <i class="fas fa-home mr-3"></i>
+                        Недвижимость
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.reviews') }}"
+                       class="flex items-center px-4 py-3 rounded-lg transition {{ request()->routeIs('admin.reviews*') ? 'bg-primary text-primary-dark font-semibold' : 'hover:bg-primary-light hover:text-primary-dark' }}">
+                        <i class="fas fa-star mr-3"></i>
+                        Отзывы
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.consultations') }}"
+                       class="flex items-center px-4 py-3 rounded-lg transition {{ request()->routeIs('admin.consultations*') ? 'bg-primary text-primary-dark font-semibold' : 'hover:bg-primary-light hover:text-primary-dark' }}">
+                        <i class="fas fa-phone mr-3"></i>
+                        Заявки
+                    </a>
+                </li>
+            </ul>
 
-        <ul class="nav flex-column">
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('home') }}" target="_blank">
-                    <i class="fas fa-external-link-alt me-2"></i>
-                    На сайт
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('logout') }}"
-                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                    <i class="fas fa-sign-out-alt me-2"></i>
-                    Выйти
-                </a>
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                    @csrf
-                </form>
-            </li>
-        </ul>
+            <div class="mt-8 pt-8 border-t border-primary-light">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{{ route('home') }}"
+                           class="flex items-center px-4 py-3 rounded-lg transition hover:bg-primary-light hover:text-primary-dark">
+                            <i class="fas fa-external-link-alt mr-3"></i>
+                            На сайт
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
     </div>
-</nav>
+</aside>

@@ -1,71 +1,77 @@
 @extends('layout')
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
+    <div class="min-h-screen bg-background">
+        <div class="flex">
             <!-- Sidebar -->
-            <nav class="col-md-2 d-none d-md-block bg-light sidebar">
-                <div class="sidebar-sticky">
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="nav-link active" href="{{ route('admin.dashboard') }}">
-                                <i class="fas fa-tachometer-alt"></i>
-                                Дашборд
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.properties') }}">
-                                <i class="fas fa-home"></i>
-                                Недвижимость
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.reviews') }}">
-                                <i class="fas fa-star"></i>
-                                Отзывы
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.consultations') }}">
-                                <i class="fas fa-phone"></i>
-                                Заявки
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
+            @include('admin.partials.sidebar')
 
             <!-- Main content -->
-            <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2">Панель управления</h1>
+            <main class="flex-1 p-8">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-primary-dark">Панель управления</h1>
+                    <p class="text-gray-600">Обзор статистики и активности</p>
                 </div>
 
                 <!-- Статистика -->
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="card text-white bg-primary-green mb-3">
-                            <div class="card-body">
-                                <h5 class="card-title">Новые заявки</h5>
-                                <p class="card-text display-4">{{ $newConsultationsCount }}</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center">
+                            <div class="bg-primary-light rounded-full p-3 mr-4">
+                                <i class="fas fa-phone text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Новые заявки</p>
+                                <p class="text-3xl font-bold text-primary-dark">{{ $newConsultationsCount }}</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="card text-white bg-primary-green mb-3">
-                            <div class="card-body">
-                                <h5 class="card-title">Новые отзывы</h5>
-                                <p class="card-text display-4">{{ $newReviewsCount }}</p>
+
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center">
+                            <div class="bg-primary-light rounded-full p-3 mr-4">
+                                <i class="fas fa-star text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Новые отзывы</p>
+                                <p class="text-3xl font-bold text-primary-dark">{{ $newReviewsCount }}</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="card text-white bg-primary-green mb-3">
-                            <div class="card-body">
-                                <h5 class="card-title">Объекты недвижимости</h5>
-                                <p class="card-text display-4">{{ $propertiesCount }}</p>
+
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="flex items-center">
+                            <div class="bg-primary-light rounded-full p-3 mr-4">
+                                <i class="fas fa-home text-primary-dark text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Объекты недвижимости</p>
+                                <p class="text-3xl font-bold text-primary-dark">{{ $propertiesCount }}</p>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Быстрые действия -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-semibold text-primary-dark mb-4">Быстрые действия</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <a href="{{ route('admin.properties.create') }}"
+                           class="bg-primary hover:bg-primary-dark text-white text-center py-3 px-4 rounded-lg transition transform hover:scale-105">
+                            <i class="fas fa-plus mr-2"></i>Добавить объект
+                        </a>
+                        <a href="{{ route('admin.properties') }}"
+                           class="bg-primary-light hover:bg-primary text-primary-dark text-center py-3 px-4 rounded-lg transition transform hover:scale-105">
+                            <i class="fas fa-home mr-2"></i>Все объекты
+                        </a>
+                        <a href="{{ route('admin.reviews') }}"
+                           class="bg-primary-light hover:bg-primary text-primary-dark text-center py-3 px-4 rounded-lg transition transform hover:scale-105">
+                            <i class="fas fa-star mr-2"></i>Управление отзывами
+                        </a>
+                        <a href="{{ route('admin.consultations') }}"
+                           class="bg-primary-light hover:bg-primary text-primary-dark text-center py-3 px-4 rounded-lg transition transform hover:scale-105">
+                            <i class="fas fa-phone mr-2"></i>Заявки
+                        </a>
                     </div>
                 </div>
             </main>
