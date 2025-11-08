@@ -137,15 +137,19 @@
                                 <div class="space-y-3">
                                     <div class="flex items-center">
                                         <i class="fas fa-phone text-primary-light mr-3"></i>
-                                        <span>+7 (999) 123-45-67</span>
+                                        <span>+7 (999) 469-74-66</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-phone text-primary-light mr-3"></i>
+                                        <span>+7 (962) 926-61-78</span>
                                     </div>
                                     <div class="flex items-center">
                                         <i class="fas fa-envelope text-primary-light mr-3"></i>
-                                        <span>info@omarovy.ru</span>
+                                        <span>smyknata@icloud.com</span>
                                     </div>
                                     <div class="flex items-center">
                                         <i class="fas fa-clock text-primary-light mr-3"></i>
-                                        <span>Ежедневно 9:00-21:00</span>
+                                        <span>Ежедневно 9:00-21:00 (Время указано МСК)</span>
                                     </div>
                                 </div>
                             </div>

@@ -126,15 +126,15 @@
                 <div class="space-y-2">
                     <p class="flex items-center">
                         <i class="fas fa-phone mr-3 text-primary-light"></i>
-                        +7 (999) 123-45-67
+                        +7 (999) 469-74-66
                     </p>
                     <p class="flex items-center">
                         <i class="fas fa-phone mr-3 text-primary-light"></i>
-                        +7 (495) 765-43-21
+                        +7 (962) 926-61-78
                     </p>
                     <p class="flex items-center">
                         <i class="fas fa-envelope mr-3 text-primary-light"></i>
-                        info@omarovy.ru
+                        smyknata@icloud.com
                     </p>
                 </div>
             </div>
@@ -156,7 +156,7 @@
                     Политика конфиденциальности
                 </a>
                 <p class="text-sm text-gray-300">
-                    © 2024 ИП Омаровы. Все права защищены.
+                    © 2025 ИП Омаровы. Все права защищены.
                 </p>
             </div>
         </div>
