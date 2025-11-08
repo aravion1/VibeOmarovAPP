@@ -137,6 +137,13 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <!-- Карта -->
+                                <div class="mb-6">
+                                    <h2 class="text-xl font-semibold text-primary-dark mb-4">Выберите местоположение на карте</h2>
+                                    <div id="map" class="h-96 rounded-lg border border-gray-300 mb-4"></div>
+                                    <p class="text-sm text-gray-600">Кликните на карте, чтобы установить местоположение объекта</p>
+                                </div>
                             </div>
 
                             <div class="lg:col-span-1">
@@ -209,8 +216,49 @@
     </div>
 
     @section('scripts')
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
         <script>
-            // Предпросмотр новых изображений
+            // Инициализация карты
+            const map = L.map('map').setView([55.7558, 37.6173], 10); // Москва по умолчанию
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            let marker;
+
+            // Обработчик клика на карту
+            map.on('click', function(e) {
+                const { lat, lng } = e.latlng;
+
+                // Обновляем значения полей
+                document.getElementById('latitude').value = lat.toFixed(6);
+                document.getElementById('longitude').value = lng.toFixed(6);
+
+                // Удаляем предыдущий маркер
+                if (marker) {
+                    map.removeLayer(marker);
+                }
+
+                // Добавляем новый маркер
+                marker = L.marker([lat, lng]).addTo(map)
+                    .bindPopup('Местоположение объекта')
+                    .openPopup();
+            });
+
+            // Если есть начальные координаты, установим маркер
+            const initialLat = document.getElementById('latitude').value;
+            const initialLng = document.getElementById('longitude').value;
+            if (initialLat && initialLng) {
+                marker = L.marker([initialLat, initialLng]).addTo(map)
+                    .bindPopup('Местоположение объекта')
+                    .openPopup();
+                map.setView([initialLat, initialLng], 15);
+            }
+
+            // Предпросмотр изображений
             document.getElementById('images').addEventListener('change', function(e) {
                 const preview = document.getElementById('image-preview');
                 preview.innerHTML = '';
@@ -236,33 +284,6 @@
                 const value = e.target.value.replace(/\D/g, '');
                 e.target.value = value ? parseInt(value) : '';
             });
-
-            // Удаление изображения
-            function removeImage(imagePath) {
-                if (confirm('Удалить это изображение?')) {
-                    fetch('{{ route("admin.properties.remove-image", $property->id) }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            image_path: imagePath
-                        })
-                    })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                location.reload(); // Перезагружаем страницу для обновления списка изображений
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert('Ошибка при удалении изображения');
-                        });
-                }
-            }
         </script>
     @endsection
 @endsection

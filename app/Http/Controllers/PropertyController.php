@@ -12,19 +12,32 @@ class PropertyController extends Controller
     // Публичные методы - без аутентификации
     public function index()
     {
-        // Берем только последние 10 одобренных отзывов для слайдера
         $reviews = Review::where('is_approved', true)
             ->latest()
             ->take(10)
             ->get();
 
         $cities = ['Москва', 'Санкт-Петербург', 'Новосибирск', 'Краснодар', 'Казань'];
+
+        // Проверяем наличие недвижимости в каждом городе
+        $citiesWithProperties = [];
+        foreach ($cities as $city) {
+            $hasProperties = Property::where('city', $city)
+                ->where('is_available', true)
+                ->exists();
+
+            $citiesWithProperties[] = [
+                'name' => $city,
+                'has_properties' => $hasProperties
+            ];
+        }
+
         $featuredProperties = Property::where('is_available', true)
             ->latest()
             ->take(3)
             ->get();
 
-        return view('index', compact('reviews', 'cities', 'featuredProperties'));
+        return view('index', compact('reviews', 'citiesWithProperties', 'featuredProperties'));
     }
 
     public function showByCity($city)
@@ -73,8 +86,8 @@ class PropertyController extends Controller
             'area' => 'required|numeric|min:0',
             'rooms' => 'nullable|integer|min:0',
             'type' => 'required|string',
-            'latitude' => 'nullable|numeric',
-            'longitude' => 'nullable|numeric',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
 
@@ -122,11 +135,10 @@ class PropertyController extends Controller
             'area' => 'required|numeric|min:0',
             'rooms' => 'nullable|integer|min:0',
             'type' => 'required|string',
-            'latitude' => 'nullable|numeric',
-            'longitude' => 'nullable|numeric',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
-
         // Обработка новых изображений
         $imagePaths = $property->images ?? [];
         if ($request->hasFile('images')) {

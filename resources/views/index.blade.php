@@ -131,11 +131,18 @@
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold text-primary-dark text-center mb-12">Мы работаем в крупных городах России</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
-                @foreach($cities as $city)
-                    <a href="{{ route('properties.city', $city) }}"
-                       class="bg-white hover:bg-primary-light text-primary-dark hover:text-primary-dark font-semibold py-4 px-6 rounded-lg shadow hover:shadow-xl transition transform hover:scale-105">
-                        {{ $city }}
-                    </a>
+                @foreach($citiesWithProperties as $city)
+                    @if($city['has_properties'])
+                        <a href="{{ route('properties.city', $city['name']) }}"
+                           class="bg-white hover:bg-primary-light text-primary-dark hover:text-primary-dark font-semibold py-4 px-6 rounded-lg shadow hover:shadow-xl transition transform hover:scale-105">
+                            {{ $city['name'] }}
+                        </a>
+                    @else
+                        <span class="bg-white text-gray-400 font-semibold py-4 px-6 rounded-lg shadow cursor-not-allowed opacity-75">
+                        {{ $city['name'] }}
+                        <span class="block text-xs text-gray-500 mt-1">Скоро</span>
+                    </span>
+                    @endif
                 @endforeach
             </div>
         </div>
@@ -146,7 +153,7 @@
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center mb-12">
                 <h2 class="text-3xl font-bold text-primary-dark">Отзывы наших клиентов</h2>
-                <a href="#all-reviews" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-lg font-semibold transition">
+                <a href="{{ route('reviews.index') }}" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-lg font-semibold transition">
                     Все отзывы
                 </a>
             </div>

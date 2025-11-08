@@ -21,6 +21,15 @@ class ReviewController extends Controller
         return redirect()->back()->with('success', 'Спасибо за ваш отзыв! Он будет опубликован после проверки.');
     }
 
+    public function index()
+    {
+        $reviews = Review::where('is_approved', true)
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+
+        return view('reviews.index', compact('reviews'));
+    }
+
     // Методы админки (защищены через маршруты)
     public function adminIndex()
     {

@@ -45,3 +45,5 @@ Route::middleware(['auth'])->prefix('admin')->group(function() {
     Route::post('/consultations/{id}/process', [ConsultationController::class, 'markAsProcessed'])->name('admin.consultations.process');
     Route::delete('/consultations/{id}', [ConsultationController::class, 'destroy'])->name('admin.consultations.destroy');
 });
+
+Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews.index');
