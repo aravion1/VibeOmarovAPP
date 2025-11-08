@@ -218,3 +218,5 @@
 @yield('scripts')
 </body>
 </html>
+<!-- Модальные окна успеха -->
+@include('partials.success-modals')

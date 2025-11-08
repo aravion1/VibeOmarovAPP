@@ -18,7 +18,8 @@ class ConsultationController extends Controller
 
         Consultation::create($validated);
 
-        return redirect()->back()->with('success', 'Заявка на консультацию отправлена! Мы свяжемся с вами в ближайшее время.');
+        // Редирект с параметром успеха
+        return redirect()->back()->with('success', 'Заявка отправлена!')->with('consultation_success', true);
     }
 
     // Методы админки (защищены через маршруты)

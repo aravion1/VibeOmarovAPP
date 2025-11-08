@@ -18,7 +18,8 @@ class ReviewController extends Controller
 
         Review::create($validated);
 
-        return redirect()->back()->with('success', 'Спасибо за ваш отзыв! Он будет опубликован после проверки.');
+        // Редирект с параметром успеха
+        return redirect()->back()->with('success', 'Отзыв отправлен!')->with('review_success', true);
     }
 
     public function index()
