@@ -44,7 +44,8 @@ class PropertyController extends Controller
     {
         $properties = Property::where('city', $city)
             ->where('is_available', true)
-            ->get();
+            ->orderBy('created_at', 'desc')
+            ->paginate(12); // Добавляем пагинацию по 12 объектов на страницу
 
         return view('properties.city', compact('properties', 'city'));
     }
