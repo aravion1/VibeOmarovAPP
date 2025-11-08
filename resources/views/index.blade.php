@@ -9,8 +9,8 @@
                 <strong class="bg-primary-light text-primary-dark px-4 py-2 rounded-lg">Надежные сделки с недвижимостью без рисков и переплат</strong>
             </p>
             <p class="text-lg mb-8">Работаем для тех кто ценит свое время</p>
-            <button class="bg-primary-light hover:bg-primary-lighter text-primary-dark font-bold py-4 px-8 rounded-lg text-lg transition transform hover:scale-105"
-                    data-bs-toggle="modal" data-bs-target="#consultationModal">
+            <button onclick="openModal()"
+                    class="bg-primary-light hover:bg-primary-lighter text-primary-dark font-bold py-4 px-8 rounded-lg text-lg transition transform hover:scale-105">
                 Бесплатная консультация
             </button>
         </div>
@@ -47,11 +47,11 @@
     </section>
 
     <!-- Услуги -->
-    <section class="py-16 bg-background">
+    <section id="services" class="py-16 bg-background">
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold text-primary-dark text-center mb-12">Наши услуги</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition transform hover:-translate-y-1">
                     <div class="bg-primary-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-file-contract text-primary-dark text-2xl"></i>
                     </div>
@@ -59,7 +59,7 @@
                     <p class="text-gray-600">Помощь в получении ипотечного кредита на лучших условиях</p>
                 </div>
 
-                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition transform hover:-translate-y-1">
                     <div class="bg-primary-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-home text-primary-dark text-2xl"></i>
                     </div>
@@ -67,7 +67,7 @@
                     <p class="text-gray-600">Найдем идеальный вариант по вашим критериям и бюджету</p>
                 </div>
 
-                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition transform hover:-translate-y-1">
                     <div class="bg-primary-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-handshake text-primary-dark text-2xl"></i>
                     </div>
@@ -75,7 +75,7 @@
                     <p class="text-gray-600">Полное юридическое сопровождение от осмотра до регистрации</p>
                 </div>
 
-                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition transform hover:-translate-y-1">
                     <div class="bg-primary-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
                         <i class="fas fa-comments text-primary-dark text-2xl"></i>
                     </div>
@@ -88,12 +88,12 @@
 
     <!-- Популярные объекты -->
     @if($featuredProperties->count() > 0)
-        <section class="py-16 bg-white">
+        <section id="featured-properties" class="py-16 bg-white">
             <div class="container mx-auto px-4">
                 <h2 class="text-3xl font-bold text-primary-dark text-center mb-12">Популярные объекты</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     @foreach($featuredProperties as $property)
-                        <div class="bg-background rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-background rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition transform hover:-translate-y-1">
                             @if($property->images && count($property->images) > 0)
                                 <img src="{{ Storage::url($property->images[0]) }}"
                                      alt="{{ $property->title }}"
@@ -116,12 +116,18 @@
                         </div>
                     @endforeach
                 </div>
+                <div class="text-center mt-8">
+                    <a href="{{ route('properties.city', 'Москва') }}"
+                       class="inline-block bg-primary-light hover:bg-primary text-primary-dark hover:text-white font-semibold py-3 px-8 rounded-lg transition">
+                        Смотреть все объекты
+                    </a>
+                </div>
             </div>
         </section>
     @endif
 
     <!-- Города -->
-    <section class="py-16 bg-background">
+    <section id="cities" class="py-16 bg-background">
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold text-primary-dark text-center mb-12">Мы работаем в крупных городах России</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
@@ -136,7 +142,7 @@
     </section>
 
     <!-- Отзывы -->
-    <section class="py-16 bg-white">
+    <section id="reviews" class="py-16 bg-white">
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center mb-12">
                 <h2 class="text-3xl font-bold text-primary-dark">Отзывы наших клиентов</h2>
@@ -210,54 +216,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Модальное окно консультации -->
-    <div id="consultationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
-        <div class="bg-white rounded-lg max-w-md w-full p-6">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-2xl font-bold text-primary-dark">Бесплатная консультация</h3>
-                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
-            </div>
-            <form action="{{ route('consultations.store') }}" method="POST">
-                @csrf
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-primary-dark font-semibold mb-2">Как к вам обращаться?</label>
-                        <input type="text" name="name" required
-                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition">
-                    </div>
-                    <div>
-                        <label class="block text-primary-dark font-semibold mb-2">Номер телефона для связи</label>
-                        <input type="tel" name="phone" id="phoneInput" required
-                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
-                               placeholder="+7 (___) ___-__-__">
-                    </div>
-                    <div>
-                        <label class="block text-primary-dark font-semibold mb-2">Город в котором ищете недвижимость</label>
-                        <select name="city" required
-                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition">
-                            <option value="">Выберите город</option>
-                            <option value="Москва">Москва</option>
-                            <option value="Санкт-Петербург">Санкт-Петербург</option>
-                            <option value="Новосибирск">Новосибирск</option>
-                            <option value="Краснодар">Краснодар</option>
-                            <option value="Казань">Казань</option>
-                        </select>
-                    </div>
-                </div>
-                <button type="submit"
-                        class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 px-6 rounded-lg mt-6 transition transform hover:scale-105">
-                    Отправить заявку
-                </button>
-                <p class="text-sm text-gray-600 mt-4 text-center">
-                    Нажимая кнопку, вы соглашаетесь с
-                    <a href="{{ route('privacy') }}" class="text-primary hover:underline">политикой конфиденциальности</a>
-                </p>
-            </form>
-        </div>
-    </div>
 @endsection
 
 @section('scripts')
@@ -295,6 +253,16 @@
                 lazy: false
             });
 
+            // Мобильное меню
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
             // Функции для модального окна
             window.openModal = function() {
                 document.getElementById('consultationModal').classList.remove('hidden');
@@ -306,16 +274,35 @@
                 document.body.style.overflow = 'auto';
             }
 
-            // Обработчики для кнопок открытия/закрытия модалки
-            document.querySelectorAll('[data-bs-toggle="modal"][data-bs-target="#consultationModal"]').forEach(button => {
-                button.addEventListener('click', openModal);
-            });
-
             // Закрытие модалки при клике вне ее области
             document.getElementById('consultationModal').addEventListener('click', function(e) {
                 if (e.target === this) {
                     closeModal();
                 }
+            });
+
+            // Плавная прокрутка для якорных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Закрываем мобильное меню если открыто
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+
+                        // Плавная прокрутка
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
             });
         });
     </script>
@@ -326,6 +313,16 @@
         }
         .swiper-pagination-bullet-active {
             background: #379683;
+        }
+
+        /* Стили для плавной прокрутки */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Отступ для фиксированного хедера */
+        section[id] {
+            scroll-margin-top: 80px;
         }
     </style>
 @endsection

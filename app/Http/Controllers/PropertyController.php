@@ -45,7 +45,7 @@ class PropertyController extends Controller
     // Методы админки - будут защищены через маршруты
     public function adminIndex()
     {
-        $properties = Property::orderBy('created_at', 'desc')->get();
+        $properties = Property::orderBy('created_at', 'desc')->paginate(10);
         return view('admin.properties.index', compact('properties'));
     }
 

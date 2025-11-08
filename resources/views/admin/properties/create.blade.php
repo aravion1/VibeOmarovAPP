@@ -1,21 +1,29 @@
 @extends('layout')
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
+    <div class="min-h-screen bg-background">
+        <div class="flex">
+            <!-- Sidebar -->
             @include('admin.partials.sidebar')
 
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2">Добавить объект недвижимости</h1>
-                    <a href="{{ route('admin.properties') }}" class="btn btn-outline-secondary">
-                        <i class="fas fa-arrow-left"></i> Назад к списку
-                    </a>
+            <!-- Main content -->
+            <main class="flex-1 p-8">
+                <div class="mb-8">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h1 class="text-3xl font-bold text-primary-dark">Добавить объект недвижимости</h1>
+                            <p class="text-gray-600">Создание нового объекта в каталоге</p>
+                        </div>
+                        <a href="{{ route('admin.properties') }}"
+                           class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition flex items-center">
+                            <i class="fas fa-arrow-left mr-2"></i>Назад к списку
+                        </a>
+                    </div>
                 </div>
 
                 @if($errors->any())
-                    <div class="alert alert-danger">
-                        <ul class="mb-0">
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded">
+                        <ul class="list-disc list-inside">
                             @foreach($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
@@ -23,122 +31,150 @@
                     </div>
                 @endif
 
-                <div class="card">
-                    <div class="card-body">
-                        <form action="{{ route('admin.properties.store') }}" method="POST" enctype="multipart/form-data">
-                            @csrf
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <form action="{{ route('admin.properties.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
 
-                            <div class="row">
-                                <div class="col-md-8">
-                                    <!-- Основная информация -->
-                                    <div class="mb-3">
-                                        <label for="title" class="form-label">Название объекта *</label>
-                                        <input type="text" class="form-control" id="title" name="title" value="{{ old('title') }}" required>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2">
+                                <!-- Основная информация -->
+                                <div class="mb-6">
+                                    <h2 class="text-xl font-semibold text-primary-dark mb-4">Основная информация</h2>
+
+                                    <div class="mb-4">
+                                        <label for="title" class="block text-primary-dark font-semibold mb-2">Название объекта *</label>
+                                        <input type="text" id="title" name="title" value="{{ old('title') }}"
+                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
+                                               required>
                                     </div>
 
-                                    <div class="mb-3">
-                                        <label for="description" class="form-label">Описание *</label>
-                                        <textarea class="form-control" id="description" name="description" rows="4" required>{{ old('description') }}</textarea>
+                                    <div class="mb-4">
+                                        <label for="description" class="block text-primary-dark font-semibold mb-2">Описание *</label>
+                                        <textarea id="description" name="description" rows="4"
+                                                  class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
+                                                  required>{{ old('description') }}</textarea>
                                     </div>
 
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="city" class="form-label">Город *</label>
-                                                <select class="form-control" id="city" name="city" required>
-                                                    <option value="">Выберите город</option>
-                                                    @foreach($cities as $city)
-                                                        <option value="{{ $city }}" {{ old('city') == $city ? 'selected' : '' }}>{{ $city }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                        <div>
+                                            <label for="city" class="block text-primary-dark font-semibold mb-2">Город *</label>
+                                            <select id="city" name="city"
+                                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
+                                                    required>
+                                                <option value="">Выберите город</option>
+                                                @foreach($cities as $city)
+                                                    <option value="{{ $city }}" {{ old('city') == $city ? 'selected' : '' }}>{{ $city }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="type" class="form-label">Тип недвижимости *</label>
-                                                <select class="form-control" id="type" name="type" required>
-                                                    <option value="">Выберите тип</option>
-                                                    @foreach($types as $key => $value)
-                                                        <option value="{{ $key }}" {{ old('type') == $key ? 'selected' : '' }}>{{ $value }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label for="address" class="form-label">Адрес *</label>
-                                        <input type="text" class="form-control" id="address" name="address" value="{{ old('address') }}" required>
-                                    </div>
-
-                                    <!-- Характеристики -->
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="price" class="form-label">Цена (₽) *</label>
-                                                <input type="number" class="form-control" id="price" name="price" value="{{ old('price') }}" min="0" step="1000" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="area" class="form-label">Площадь (м²) *</label>
-                                                <input type="number" class="form-control" id="area" name="area" value="{{ old('area') }}" min="0" step="0.1" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label for="rooms" class="form-label">Количество комнат</label>
-                                                <input type="number" class="form-control" id="rooms" name="rooms" value="{{ old('rooms') }}" min="0">
-                                            </div>
+                                        <div>
+                                            <label for="type" class="block text-primary-dark font-semibold mb-2">Тип недвижимости *</label>
+                                            <select id="type" name="type"
+                                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
+                                                    required>
+                                                <option value="">Выберите тип</option>
+                                                @foreach($types as $key => $value)
+                                                    <option value="{{ $key }}" {{ old('type') == $key ? 'selected' : '' }}>{{ $value }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
 
-                                    <!-- Координаты -->
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="latitude" class="form-label">Широта</label>
-                                                <input type="number" class="form-control" id="latitude" name="latitude" value="{{ old('latitude') }}" step="any">
-                                            </div>
+                                    <div class="mb-4">
+                                        <label for="address" class="block text-primary-dark font-semibold mb-2">Адрес *</label>
+                                        <input type="text" id="address" name="address" value="{{ old('address') }}"
+                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <!-- Характеристики -->
+                                <div class="mb-6">
+                                    <h2 class="text-xl font-semibold text-primary-dark mb-4">Характеристики</h2>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div>
+                                            <label for="price" class="block text-primary-dark font-semibold mb-2">Цена (₽) *</label>
+                                            <input type="number" id="price" name="price" value="{{ old('price') }}" min="0" step="1000"
+                                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
+                                                   required>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="longitude" class="form-label">Долгота</label>
-                                                <input type="number" class="form-control" id="longitude" name="longitude" value="{{ old('longitude') }}" step="any">
-                                            </div>
+                                        <div>
+                                            <label for="area" class="block text-primary-dark font-semibold mb-2">Площадь (м²) *</label>
+                                            <input type="number" id="area" name="area" value="{{ old('area') }}" min="0" step="0.1"
+                                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition"
+                                                   required>
+                                        </div>
+                                        <div>
+                                            <label for="rooms" class="block text-primary-dark font-semibold mb-2">Количество комнат</label>
+                                            <input type="number" id="rooms" name="rooms" value="{{ old('rooms') }}" min="0"
+                                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition">
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="col-md-4">
-                                    <!-- Изображения -->
-                                    <div class="mb-3">
-                                        <label for="images" class="form-label">Изображения</label>
-                                        <input type="file" class="form-control" id="images" name="images[]" multiple accept="image/*">
-                                        <div class="form-text">Можно выбрать несколько изображений</div>
-                                    </div>
+                                <!-- Координаты -->
+                                <div class="mb-6">
+                                    <h2 class="text-xl font-semibold text-primary-dark mb-4">Координаты на карте</h2>
 
-                                    <!-- Предпросмотр изображений -->
-                                    <div id="image-preview" class="mb-3"></div>
-
-                                    <!-- Статус -->
-                                    <div class="mb-3">
-                                        <div class="form-check form-switch">
-                                            <input class="form-check-input" type="checkbox" id="is_available" name="is_available" value="1" checked>
-                                            <label class="form-check-label" for="is_available">Доступно для показа</label>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="latitude" class="block text-primary-dark font-semibold mb-2">Широта</label>
+                                            <input type="number" id="latitude" name="latitude" value="{{ old('latitude') }}" step="any"
+                                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition">
                                         </div>
-                                    </div>
-
-                                    <!-- Кнопка сохранения -->
-                                    <div class="d-grid gap-2">
-                                        <button type="submit" class="btn btn-primary-green">
-                                            <i class="fas fa-save"></i> Сохранить объект
-                                        </button>
+                                        <div>
+                                            <label for="longitude" class="block text-primary-dark font-semibold mb-2">Долгота</label>
+                                            <input type="number" id="longitude" name="longitude" value="{{ old('longitude') }}" step="any"
+                                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </form>
-                    </div>
+
+                            <div class="lg:col-span-1">
+                                <!-- Изображения -->
+                                <div class="mb-6">
+                                    <h2 class="text-xl font-semibold text-primary-dark mb-4">Изображения</h2>
+
+                                    <div class="mb-4">
+                                        <label for="images" class="block text-primary-dark font-semibold mb-2">Загрузить изображения</label>
+                                        <input type="file" id="images" name="images[]" multiple accept="image/*"
+                                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary-light outline-none transition">
+                                        <p class="text-sm text-gray-600 mt-2">Можно выбрать несколько изображений</p>
+                                    </div>
+
+                                    <!-- Предпросмотр изображений -->
+                                    <div id="image-preview" class="grid grid-cols-2 gap-2 mt-4"></div>
+                                </div>
+
+                                <!-- Статус -->
+                                <div class="mb-6">
+                                    <h2 class="text-xl font-semibold text-primary-dark mb-4">Статус</h2>
+
+                                    <div class="flex items-center">
+                                        <input type="checkbox" id="is_available" name="is_available" value="1" checked
+                                               class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary-light">
+                                        <label for="is_available" class="ml-2 text-primary-dark font-medium">
+                                            Доступно для показа
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Кнопка сохранения -->
+                                <div class="sticky top-4">
+                                    <button type="submit"
+                                            class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 px-6 rounded-lg transition transform hover:scale-105 mb-4">
+                                        <i class="fas fa-save mr-2"></i>Сохранить объект
+                                    </button>
+                                    <a href="{{ route('admin.properties') }}"
+                                       class="w-full bg-gray-500 hover:bg-gray-600 text-white text-center font-bold py-4 px-6 rounded-lg transition block">
+                                        Отмена
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </main>
         </div>
@@ -159,9 +195,7 @@
                     reader.onload = function(e) {
                         const img = document.createElement('img');
                         img.src = e.target.result;
-                        img.className = 'img-thumbnail me-2 mb-2';
-                        img.style.maxWidth = '100px';
-                        img.style.maxHeight = '100px';
+                        img.className = 'w-full h-32 object-cover rounded-lg shadow';
                         preview.appendChild(img);
                     }
 

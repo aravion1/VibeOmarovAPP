@@ -24,7 +24,7 @@ class ReviewController extends Controller
     // Методы админки (защищены через маршруты)
     public function adminIndex()
     {
-        $reviews = Review::orderBy('created_at', 'desc')->get();
+        $reviews = Review::orderBy('created_at', 'desc')->paginate(10);
         return view('admin.reviews', compact('reviews'));
     }
 
