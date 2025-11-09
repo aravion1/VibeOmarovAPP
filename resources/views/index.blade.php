@@ -38,9 +38,10 @@
                     </div>
                 </div>
                 <div class="flex justify-center">
-                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80"
+                    <img src="/images/65bb39c6-ad65-4e89-afe3-31eeb4455c72.jpeg"
+                         width="350"
                          alt="Риелторское агентство"
-                         class="rounded-lg shadow-xl w-full max-w-md">
+                         class="rounded-lg shadow-xl w-full max-w-md" style="width:300px">
                 </div>
             </div>
         </div>

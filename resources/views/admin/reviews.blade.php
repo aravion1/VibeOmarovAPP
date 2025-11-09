@@ -41,7 +41,7 @@
                                     <td class="px-6 py-4 font-medium">{{ $review->author_name }}</td>
                                     <td class="px-6 py-4">
                                         <div class="max-w-xs">
-                                            <p class="truncate">{{ $review->content }}</p>
+                                            <p>{{ $review->content }}</p>
                                         </div>
                                     </td>
                                     <td class="px-6 py-4">
